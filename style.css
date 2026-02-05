@@ -22,7 +22,8 @@ body {
     display: grid;
     row-gap: 20px;
     grid-template-rows: 50px 1fr 1fr;
-    background-color: #0264c0;
+    background-color: #084a88;
+    color: whitesmoke;
 }
 
 .sidebar li{
@@ -38,6 +39,22 @@ body {
     column-gap: 10px;
     background-color: #327a77;
 }
+
+.buttons{
+    grid-column: 3 / 6;
+}
+
+button {
+    background-color: #3498db;
+    color: whitesmoke;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border: 2px solid #3498db;
+    border-radius: 16px;
+    
+}
+
 
 .content {
     grid-column: 2 / 3;
@@ -57,5 +74,6 @@ body {
 .projects h3 {
     grid-column: 1 / 3;
 }
+
 
 
