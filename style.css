@@ -1,3 +1,13 @@
+:root{
+  --text: #0e101a;
+  --background: #f5f6fa;
+  --primary: #6573ad;
+  --secondary: #b1a2ce;
+  --accent: #a086bf;
+  --svg-color: #3e2dda;
+}
+
+
 * {
     margin: 0;
     padding: 0;
@@ -6,74 +16,190 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #f5f5f5;
-    color: #333;
+    color: var(--text);
 }
 
 .grid-container {
     display:grid;
-    grid-template: 1fr 4fr / 1fr 4fr;
+    grid-template: 200px 4fr / minmax(300px,1fr) 6fr;
     min-height: 100vh;
 }
 
+.logo-container
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
 .sidebar {
-    padding: 20px 20px 100px 20px;
+    padding: 20px 20px 20px 20px;
     grid-row: 1 / 3;
     display: grid;
     row-gap: 20px;
-    grid-template-rows: 50px 1fr 1fr;
-    background-color: #084a88;
-    color: whitesmoke;
+    grid-template-rows: 1fr 6fr;
+    background-color: var(--primary);
+    color: var(--text);
 }
 
 .sidebar li{
     list-style: none;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+
+.nav-bar{
+    display:flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    font-weight: 700;
 }
 
 .header {
     grid-column: 2/3;
     display: grid;
-    grid-template: 1fr 2fr / 1fr 3fr 1fr 1fr 1fr ;
-    padding-top: 20px;
+    grid-template-rows: 1fr 2fr;
+    padding: 20px 20px;
     row-gap: 20px;
-    column-gap: 10px;
-    background-color: #327a77;
+    background-color: var(--secondary);
+    box-shadow: 10px 1px 5px 
+}
+
+.search-header{
+    display: grid;
+    grid-template-columns: 50px 4fr 1fr;
+    gap: 10px;
+}
+
+.search-bar {
+    background-color: var(--background);
+    border-radius: 20px;
+    height: 6ch;
+    padding-left: 16px;
+}
+
+.profile-alert-container
+{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+}
+
+.username {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.greeting {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.user-header {
+    display:grid;
+    grid-template-columns: 100px 3fr 1fr 2fr;
+    gap: 20px;
 }
 
 .buttons{
-    grid-column: 3 / 6;
+    grid-column: 3 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
 }
 
 button {
-    background-color: #3498db;
-    color: whitesmoke;
+    background-color: var(--svg-color);
+    color: white;
+    border: none;
+    color: var(--text);
     font-size: 16px;
-    font-weight: 500;
-    padding: 10px 20px;
-    border: 2px solid #3498db;
+    font-weight: 700;
     border-radius: 16px;
-    
 }
-
 
 .content {
     grid-column: 2 / 3;
     padding: 20px 20px 20px 20px;
     display: grid;
-    grid-template: 2fr 1fr / 3fr 1fr;
+    grid-template: 4ch 2fr 4ch 1fr / 3fr 1fr;
+    background-color: rgba(228, 228, 228, 0.623);
+    gap:20px;
 }
 
 .projects {
-    grid-row: 1 / 3;
+    grid-row: 2 / 5;
     display:grid;
-    grid-template-rows: 2ch repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-rows: repeat(auto-fit, minmax(200px, 1fr));
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
-.projects h3 {
-    grid-column: 1 / 3;
+.card {
+    background-color: var(--secondary);
+    border-radius: 16px;
+    padding: 20px;
+    background: linear-gradient(to right, var(--primary) 0%,var(--primary) 2%, var(--secondary) 2%, var(--secondary) 100%)
 }
 
+#projects-title, #announcements-title{
+    grid-row: 1 / 2;
+    padding-top: 20px;
+}
 
+#trending-title {
+    grid-row: 3/4;
+    padding-top: 20px;
+}
+
+.announcements, .trending {
+    display: grid;
+    grid-template-rows: repeat(auto-fit, minmax(75px, 1fr));
+    background-color: var(--secondary);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.logo-svg {
+    height: 100px;
+    width: 100px;
+    
+}
+.nav-svg{
+    height: 30px;
+    width: 30px;
+    padding-right: 10px;
+}
+
+.header-svg {
+    height: 40px;
+    width: 40px;
+}
+
+.project-svg {
+    height: 20px;
+    width: 20px;
+}
+
+.nav-svg, .header-svg, .project-svg, .logo-svg {
+    fill: var(--svg-color);
+}
+
+.profile{
+    height: auto;
+    border-radius: 100%;
+    border: 2px var(--accent) solid;
+}
+.profile.small
+{
+    width: 50px;
+}
+.profile.large
+{
+    width: 75px;
+}
 
